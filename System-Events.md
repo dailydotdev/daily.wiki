@@ -20,6 +20,7 @@ Every Pub/Sub message is a combination of a topic (event name) and payload.
 | post-image-processed | Fired when a post cover image was uploaded to the cloud | imager (daily-functions) 
 | post-upvote-canceled | Fired when an existing post upvoted is canceled | daily-api
 | post-upvoted | Fired when a post is upvoted | daily-api
+| post-reached-views-threshold | Fired when a post reaches a certain views threshold | daily-api
 | pub-request | Fired when a new source (publication) is requested | daily-api
 | segment-found | Fired when a user was segmented | daily-api
 | send-analytics-report | Fired when it's time to send an analytics report to the user | daily-api
