@@ -31,3 +31,21 @@ https://github.com/joelparkerhenderson/architecture_decision_record/blob/master/
 Our ADRs will be managed in a Git repository as I think it will make it much easier to manage compared to a wiki.
 All ADRs can be found here:
 https://github.com/dailydotdev/daily/blob/master/arch
+
+# Real-time Updates Architecture
+
+![Real-time architecture diagram](https://github.com/dailydotdev/daily/raw/master/assets/architecture/real-time.svg)
+
+Implementing real-time updates is operational heavy. Usually, it's build using WebSocket. It's a technology for bidirectional communication.
+WebSocket clusters are very hard to scale because of the state they share with the client, and it's also memory and CPU intensive.
+Another thing is that WebSocket servers should receive all the relevant events so they can update the clients.
+A Pub/Sub platform with fanout support is needed to achieve this condition, otherwise, some clients might not receive the updates.
+
+Our event-driven architecture is heavily based on Google Pub/Sub solution which, unfortunately, doesn't support fanout out-of-the-box.
+The background processor listens to the relevant Pub/Sub events and publishes them to Redis which then sends them to all the WebSocket servers.
+
+This architecture is very flexible and was easy to implement.
+
+These are the relevant ADRs, for further reading:
+* [ADR 2: GraphQL Pub/Sub Implementation](https://github.com/dailydotdev/daily/blob/master/arch/adr-002-gql-pubsub-impl.md)
+* [ADR 3: WebSocket Infrastructure](https://github.com/dailydotdev/daily/blob/master/arch/adr-003-websocket-infra)
